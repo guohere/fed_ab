@@ -218,7 +218,7 @@ def build_model_and_tokenizer(
             max_position_embeddings=514,
             position_embedding_type="rotary",
         )
-        base_backbone: nn.Module = EsmModel(esm_cfg, add_pooling_layer=False)
+        base_backbone: Any = EsmModel(esm_cfg, add_pooling_layer=False)
         hidden_size = int(esm_cfg.hidden_size)
     else:
         tokenizer = AutoTokenizer.from_pretrained(cfg.model_name)
@@ -309,7 +309,8 @@ def save_adapter_checkpoint(
     out_path.mkdir(parents=True, exist_ok=True)
 
     # Writes adapter_model.safetensors + adapter_config.json
-    model.backbone.save_pretrained(str(out_path), safe_serialization=True)
+    peft_backbone: Any = model.backbone
+    peft_backbone.save_pretrained(str(out_path), safe_serialization=True)
     head_state = {
         k: v.detach().to(device="cpu", dtype=torch.float32).contiguous()
         for k, v in model.head.state_dict().items()

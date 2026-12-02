@@ -95,7 +95,7 @@ def compute_pairwise_identity_matrix(sequences: Sequence[str]) -> np.ndarray:
     # Enforce exact symmetry and unit diagonal for scipy squareform stability
     mat = 0.5 * (mat + mat.T)
     np.fill_diagonal(mat, 1.0)
-    return np.clip(mat, 0.0, 1.0)
+    return np.asarray(np.clip(mat, 0.0, 1.0), dtype=np.float32)
 
 
 def max_cross_split_identity(train_vh: Sequence[str], test_vh: Sequence[str]) -> float:
