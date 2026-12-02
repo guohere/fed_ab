@@ -1,0 +1,54 @@
+# Default experiment configuration for FedAb-Developability
+# Override any field via CLI flags, Flower --run-config, or custom YAML files.
+
+seed: 42
+
+data:
+  dataset_name: "SAbDab_Chen"          # "SAbDab_Chen" (binary) or "TAP" (regression)
+  tap_label_name: "PSH"                # TAP labels: CDR_Length, PSH, PPC, PNC, SFvCSP
+  cache_dir: "data_cache"
+  seq_identity_threshold: 0.75         # Strict single-linkage clustering threshold (no leakage >= 0.75)
+  test_fraction: 0.20
+  num_silos: 4
+  dirichlet_alpha: 0.5                 # Lower alpha => stronger non-IID skew across pharma silos
+  max_length: 320                      # VH (~120 aa) + <eos> + VL (~110 aa) + specials fits cleanly in 320
+  use_synthetic: false                 # Set true for fast offline CPU smoke tests
+  synthetic_num_samples: 120
+
+model:
+  model_name: "facebook/esm2_t30_150M_UR50D"   # Use "facebook/esm2_t33_650M_UR50D" for 650M run
+  task_type: "classification"                  # "classification" (SAbDab_Chen) or "regression" (TAP)
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.1
+  target_modules:
+    - "query"
+    - "key"
+    - "value"
+  head_dropout: 0.1
+  use_tiny_dummy_backbone: false       # Set true for fast offline CPU unit/smoke tests
+
+training:
+  num_rounds: 15
+  local_epochs: 2
+  batch_size: 16                       # Use 16 for ESM-2 150M (<3 GB VRAM), 8 for ESM-2 650M (~6-8 GB VRAM)
+  eval_batch_size: 32
+  learning_rate: 0.0005
+  weight_decay: 0.01
+  grad_accum_steps: 1
+  use_amp_fp16: true                   # Automatically disabled on CPU
+  num_workers: 0
+
+federated:
+  fraction_fit: 1.0
+  min_fit_clients: 4
+  min_available_clients: 4
+  fedprox_mu: 0.0                      # Set > 0.0 (e.g., 0.05) for FedProx
+  dp_noise_multiplier: 0.0             # Set > 0.0 (e.g., 0.1, 0.5, 1.0) for Gaussian DP ablation
+  dp_max_grad_norm: 1.0
+
+output:
+  results_dir: "results"
+  metrics_file: "results/metrics.json"
+  checkpoint_dir: "checkpoints"        # Point to /content/drive/MyDrive/fed-ab-dev/checkpoints in Colab
+  save_every_round: true

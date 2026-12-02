@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fed-ab-developability"
+version = "0.1.0"
+description = "Reproducible benchmark evaluating Federated LoRA fine-tuning of ESM-2 for antibody developability prediction across simulated pharma data silos."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.40.0",
+    "peft>=0.10.0",
+    "flwr[simulation]>=1.13.0,<2.0.0",
+    "PyTDC>=0.4.1",
+    "scikit-learn>=1.3.0",
+    "scipy>=1.11.0",
+    "rapidfuzz>=3.6.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    "safetensors>=0.4.0",
+    "PyYAML>=6.0.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "mypy>=1.10.0",
+    "types-PyYAML>=6.0.12",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fed_ab_dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+
+[tool.mypy]
+python_version = "3.10"
+mypy_path = "src"
+strict = false
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_return_any = true
+no_implicit_optional = true
+ignore_missing_imports = true
+
+[tool.flwr.app]
+publisher = "fed-ab-dev"
+
+[tool.flwr.app.components]
+serverapp = "fed_ab_dev.fl.server_app:app"
+clientapp = "fed_ab_dev.fl.client_app:app"
+
+[tool.flwr.app.config]
+config-path = "configs/experiment.yaml"
+num-server-rounds = 2
+fraction-fit = 1.0
+local-epochs = 1
+batch-size = 16
+learning-rate = 0.0005
+fedprox-mu = 0.0
+dp-noise-multiplier = 0.0
+dp-max-grad-norm = 1.0
+experiment-name = "fedavg"
+output-dir = "results"
+smoke-test = false
+
+[tool.flwr.federations]
+default = "local-simulation"
+
+[tool.flwr.federations.local-simulation]
+options.num-supernodes = 4
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 0.0
+
+[tool.flwr.federations.colab-t4]
+options.num-supernodes = 4
+options.backend.client-resources.num-cpus = 2
+options.backend.client-resources.num-gpus = 1.0
