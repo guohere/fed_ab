@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 from fed_ab_dev.config import (
     ExperimentConfig,
     apply_run_config_overrides,
-    load_config,
+    load_config_or_default,
     seed_everything,
 )
 from fed_ab_dev.data.loader import AntibodyDataset, load_dataset
@@ -138,7 +138,7 @@ def client_fn(context: Context) -> Client:
     """Flower ClientApp factory constructing a silo-specific AntibodyFlowerClient."""
     run_cfg = _resolve_run_config(context)
     config_path = str(run_cfg.get("config-path", "configs/experiment.yaml"))
-    cfg = load_config(config_path)
+    cfg = load_config_or_default(config_path)
     cfg = apply_run_config_overrides(cfg, run_cfg)
 
     partition_id = int(context.node_config.get("partition-id", 0))

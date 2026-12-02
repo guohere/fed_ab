@@ -108,7 +108,12 @@ def load_config(config_path: str | Path) -> ExperimentConfig:
     """Load an ExperimentConfig from a YAML file with validation."""
     path = Path(config_path)
     if not path.exists():
-        raise FileNotFoundError(f"Configuration file not found: {path}")
+        # Also check relative to repository root (e.g., when Flower/Ray workers change CWD)
+        repo_candidate = Path(__file__).resolve().parents[2] / config_path
+        if repo_candidate.exists():
+            path = repo_candidate
+        else:
+            raise FileNotFoundError(f"Configuration file not found: {path}")
 
     with path.open("r", encoding="utf-8") as handle:
         raw: dict[str, Any] = yaml.safe_load(handle) or {}
@@ -121,6 +126,14 @@ def load_config(config_path: str | Path) -> ExperimentConfig:
         federated=_merge_dataclass(FederatedConfig, raw.get("federated")),
         output=_merge_dataclass(OutputConfig, raw.get("output")),
     )
+
+
+def load_config_or_default(config_path: str | Path) -> ExperimentConfig:
+    """Load YAML config if reachable from CWD or repo root, else return defaults."""
+    try:
+        return load_config(config_path)
+    except FileNotFoundError:
+        return ExperimentConfig()
 
 
 def apply_run_config_overrides(
