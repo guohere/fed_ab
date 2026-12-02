@@ -234,18 +234,63 @@ def split_by_sequence_clusters(
     return train_df, test_df, meta
 
 
+def _decompose_oversized_clusters(
+    train_df: pd.DataFrame,
+    num_silos: int,
+) -> np.ndarray:
+    """Break single-linkage chained mega-clusters into coherent UPGMA germline sub-clusters.
+
+    Single-linkage clustering guarantees zero train/test homology leakage (<0.75), but on
+    real human antibody datasets (e.g., SAbDab_Chen) conserved framework regions can chain
+    most training antibodies into one mega-cluster. Decomposing ONLY oversized training
+    components via average-linkage (UPGMA) preserves sequence-motif coherence inside each
+    silo while preventing degenerate 1- or 2-sample silos.
+    """
+    n_train = len(train_df)
+    max_atomic_size = max(16, int(n_train / float(2 * num_silos)))
+    orig_clusters = train_df["cluster_id"].to_numpy(dtype=np.int64)
+    sub_ids = np.zeros(n_train, dtype=np.int64)
+    next_id = 1
+
+    for cid in np.unique(orig_clusters):
+        idxs = np.where(orig_clusters == cid)[0]
+        if len(idxs) <= max_atomic_size or len(idxs) < 4:
+            sub_ids[idxs] = next_id
+            next_id += 1
+            continue
+
+        # Average-linkage (UPGMA) avoids single-linkage chaining inside the training component
+        sub_seqs = [str(train_df["vh_seq"].iloc[i]) for i in idxs]
+        sim_mat = compute_pairwise_identity_matrix(sub_seqs)
+        dist_mat = np.clip(1.0 - sim_mat.astype(np.float64), 0.0, 1.0)
+        np.fill_diagonal(dist_mat, 0.0)
+        condensed = squareform(dist_mat, checks=False)
+        z_avg = linkage(condensed, method="average")
+
+        target_k = max(2 * num_silos, int(np.ceil(len(idxs) / 40.0)))
+        target_k = min(target_k, len(idxs))
+        local_labels = fcluster(z_avg, t=target_k, criterion="maxclust").astype(np.int64)
+        for local_cid in np.unique(local_labels):
+            member_idxs = idxs[local_labels == local_cid]
+            sub_ids[member_idxs] = next_id
+            next_id += 1
+
+    return sub_ids
+
+
 def partition_clusters_non_iid(
     train_df: pd.DataFrame,
     num_silos: int = 4,
     dirichlet_alpha: float = 0.5,
     seed: int = 42,
     task_type: TaskType = "classification",
+    min_silo_fraction: float = 0.10,
 ) -> dict[int, pd.DataFrame]:
     """Partition training sequence clusters into K non-IID pharma silos via Dirichlet sampling.
 
-    Whole sequence clusters are assigned to silos so homologous antibody discovery
-    campaigns stay within a single pharma silo while label and motif distributions
-    differ meaningfully across silos.
+    Oversized single-linkage mega-clusters (common in human antibody frameworks) are first
+    decomposed into coherent UPGMA germline sub-clusters, then allocated via label-stratified
+    Dirichlet sampling subject to a minimum cohort floor so no silo collapses to 1-2 samples.
     """
     if "cluster_id" not in train_df.columns:
         raise KeyError("train_df must contain a 'cluster_id' column before silo partitioning.")
@@ -255,10 +300,11 @@ def partition_clusters_non_iid(
         raise ValueError(f"dirichlet_alpha must be > 0, got {dirichlet_alpha}")
 
     rng = np.random.default_rng(seed)
+    work_df = train_df.copy().reset_index(drop=True)
+    work_df["_silo_cluster"] = _decompose_oversized_clusters(work_df, num_silos=num_silos)
 
-    # Summarize each cluster by its mean label so we can stratify Dirichlet draws
     cluster_stats = (
-        train_df.groupby("cluster_id", sort=True)["label"]
+        work_df.groupby("_silo_cluster", sort=True)["label"]
         .agg(["count", "mean"])
         .reset_index()
     )
@@ -268,7 +314,9 @@ def partition_clusters_non_iid(
         )
 
     if task_type == "classification":
-        cluster_stats["stratum"] = (cluster_stats["mean"] >= 0.5).astype(int)
+        # Stratify around global positive rate so imbalanced datasets (e.g., SAbDab_Chen) split cleanly
+        global_mean = float(work_df["label"].mean())
+        cluster_stats["stratum"] = (cluster_stats["mean"] >= global_mean).astype(int)
     else:
         n_bins = min(3, len(cluster_stats))
         cluster_stats["stratum"] = pd.qcut(
@@ -277,34 +325,65 @@ def partition_clusters_non_iid(
             labels=False,
         ).astype(int)
 
-    silo_cluster_ids: dict[int, list[int]] = {k: [] for k in range(num_silos)}
+    cluster_size_map: dict[int, int] = {
+        int(row["_silo_cluster"]): int(row["count"]) for _, row in cluster_stats.iterrows()
+    }
+    min_silo_samples = max(1, int(round(len(work_df) * min(min_silo_fraction, 0.5 / num_silos))))
 
-    # Draw distinct Dirichlet weights per label/motif stratum to induce strong non-IID skew
-    for _, stratum_df in cluster_stats.groupby("stratum", sort=True):
-        cids = stratum_df["cluster_id"].to_numpy(dtype=np.int64)
-        rng.shuffle(cids)
-        probs = rng.dirichlet(np.full(num_silos, dirichlet_alpha, dtype=np.float64))
-        assignments = rng.choice(num_silos, size=len(cids), p=probs)
-        for cid, silo_id in zip(cids, assignments):
-            silo_cluster_ids[int(silo_id)].append(int(cid))
+    best_assignment: dict[int, list[int]] | None = None
+    best_min_size = -1
 
-    # Guarantee every silo is non-empty by donating one cluster from the largest silo if needed
-    for silo_id in range(num_silos):
-        if not silo_cluster_ids[silo_id]:
-            donor = max(range(num_silos), key=lambda k: len(silo_cluster_ids[k]))
-            if len(silo_cluster_ids[donor]) > 1:
-                silo_cluster_ids[silo_id].append(silo_cluster_ids[donor].pop())
+    # Retry Dirichlet draws to avoid degenerate near-empty silos while preserving strong non-IID skew
+    for _ in range(50):
+        candidate: dict[int, list[int]] = {k: [] for k in range(num_silos)}
+        for _, stratum_df in cluster_stats.groupby("stratum", sort=True):
+            cids = stratum_df["_silo_cluster"].to_numpy(dtype=np.int64)
+            rng.shuffle(cids)
+            probs = rng.dirichlet(np.full(num_silos, dirichlet_alpha, dtype=np.float64))
+            assignments = rng.choice(num_silos, size=len(cids), p=probs)
+            for cid, silo_id in zip(cids, assignments):
+                candidate[int(silo_id)].append(int(cid))
+
+        silo_counts = [
+            sum(cluster_size_map[c] for c in candidate[k]) for k in range(num_silos)
+        ]
+        min_count = min(silo_counts)
+        if min_count > best_min_size:
+            best_min_size = min_count
+            best_assignment = candidate
+        if min_count >= min_silo_samples:
+            break
+
+    assert best_assignment is not None
+    silo_cluster_ids = best_assignment
+
+    # Rebalance any remaining undersized silo by transferring smallest clusters from the largest silo
+    for _ in range(len(cluster_stats)):
+        sizes = {k: sum(cluster_size_map[c] for c in silo_cluster_ids[k]) for k in range(num_silos)}
+        smallest = min(sizes, key=lambda k: sizes[k])
+        if sizes[smallest] >= min_silo_samples:
+            break
+        donor = max(sizes, key=lambda k: sizes[k])
+        if len(silo_cluster_ids[donor]) <= 1:
+            break
+        silo_cluster_ids[donor].sort(key=lambda c: cluster_size_map[c])
+        silo_cluster_ids[smallest].append(silo_cluster_ids[donor].pop(0))
 
     silo_dfs: dict[int, pd.DataFrame] = {}
     for silo_id in range(num_silos):
         cset = set(silo_cluster_ids[silo_id])
-        silo_dfs[silo_id] = train_df.loc[train_df["cluster_id"].isin(cset)].reset_index(drop=True)
+        silo_dfs[silo_id] = (
+            work_df.loc[work_df["_silo_cluster"].isin(cset)]
+            .drop(columns=["_silo_cluster"])
+            .reset_index(drop=True)
+        )
 
     return silo_dfs
 
 
 def _split_cache_key(df: pd.DataFrame, cfg: DataConfig, seed: int, task_type: TaskType) -> str:
     payload = {
+        "splitter_v": 2,
         "dataset": cfg.dataset_name,
         "tap_label": cfg.tap_label_name,
         "use_synthetic": cfg.use_synthetic,

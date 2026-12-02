@@ -26,6 +26,9 @@ dependencies = [
     "tqdm>=4.66.0",
 ]
 
+[project.scripts]
+fedab = "fed_ab_dev.cli:main"
+
 [project.optional-dependencies]
 tdc = [
     "PyTDC>=0.4.1",

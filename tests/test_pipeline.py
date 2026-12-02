@@ -120,6 +120,26 @@ def test_non_iid_silo_distributions() -> None:
     )
 
 
+def test_oversized_mega_cluster_silo_decomposition() -> None:
+    """Verify single-linkage mega-clusters (like human SAbDab_Chen frameworks) never yield 1-sample silos."""
+    df = generate_synthetic_antibodies(num_samples=160, seed=11, num_families=16)
+    # Simulate single-linkage chaining merging 157 sequences into cluster 1 plus 3 singletons
+    df = df.copy()
+    df["cluster_id"] = 1
+    df.loc[df.index[-3:], "cluster_id"] = [2, 3, 4]
+
+    silos = partition_clusters_non_iid(
+        train_df=df,
+        num_silos=4,
+        dirichlet_alpha=0.5,
+        seed=42,
+        task_type="classification",
+    )
+    sizes = [len(s) for s in silos.values()]
+    assert sum(sizes) == len(df)
+    assert min(sizes) >= 16, f"Degenerate tiny silo detected despite UPGMA decomposition: {sizes}"
+
+
 def test_lora_trainable_parameters() -> None:
     """[3] Verify ONLY LoRA + head params have requires_grad=True (< 5% of total params)."""
     pytest.importorskip("peft")

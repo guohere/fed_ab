@@ -1,0 +1,16 @@
+# Data-custodian governance policy for cross-pharma federated runs.
+# Enforced before training starts and audited on every federated round.
+
+min_silo_samples: 8               # Reject silos smaller than N_min to prevent memorization
+max_duplicate_fraction: 0.05      # Maximum tolerated exact duplicate VH/VL fraction per silo
+max_train_test_identity: 0.75     # Hard bio-ML homology ceiling across train/test splits
+max_payload_mb: 50.0              # Reject full-backbone egress; LoRA + head is ~7 MB (150M)
+
+privacy:
+  target_delta: 1.0e-5            # Standard DP delta (<= 1 / N_train^2 scale)
+  max_epsilon: 10.0               # Hard privacy budget cap when DP is active (sigma > 0)
+  halt_on_budget_exceeded: false  # Set true in strict production to halt rounds once eps > max_epsilon
+
+audit:
+  ledger_filename: "audit_log.jsonl"
+  verify_zero_sequence_egress: true
