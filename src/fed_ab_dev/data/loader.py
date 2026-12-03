@@ -27,7 +27,7 @@ def parse_vh_vl(raw_entry: Any) -> tuple[str, str]:
     """Parse a PyTDC Antibody/Drug field into a cleaned (VH, VL) tuple."""
     parts: list[str] = []
 
-    if isinstance(raw_entry, (list, tuple)):
+    if isinstance(raw_entry, (list, tuple, np.ndarray)):
         parts = [str(item) for item in raw_entry]
     elif isinstance(raw_entry, str):
         text = raw_entry.strip()
@@ -37,12 +37,19 @@ def parse_vh_vl(raw_entry: Any) -> tuple[str, str]:
                 if isinstance(evaluated, (list, tuple)):
                     parts = [str(item) for item in evaluated]
             except (SyntaxError, ValueError):
-                parts = []
+                # Handles numpy-formatted array strings without commas, e.g. "['EVQL...' 'DIQM...']"
+                quoted = re.findall(r"['\"]([A-Za-z\-\s]+)['\"]", text)
+                if len(quoted) >= 2:
+                    parts = quoted
         if not parts:
             for sep in ("</s>", "<eos>", "|", "\n", ";", ","):
                 if sep in text:
                     parts = [chunk for chunk in text.split(sep) if chunk.strip()]
                     break
+        if not parts and " " in text:
+            ws_tokens = [tok for tok in text.replace("[", " ").replace("]", " ").split() if tok.strip()]
+            if len(ws_tokens) >= 2:
+                parts = ws_tokens
         if not parts and text:
             parts = [text]
     else:
@@ -100,7 +107,11 @@ def _normalize_tdc_dataframe(df: pd.DataFrame, task_type: TaskType) -> pd.DataFr
 
     normalized = pd.DataFrame(records)
     if normalized.empty:
-        raise RuntimeError("No valid VH/VL antibody records remained after normalization.")
+        sample_val = repr(df[seq_col].iloc[0])[:120] if len(df) > 0 else "EMPTY_DF"
+        raise RuntimeError(
+            "No valid VH/VL antibody records remained after normalization. "
+            f"Columns={list(df.columns)}, sample[{seq_col}]={sample_val}"
+        )
     return normalized.reset_index(drop=True)
 
 

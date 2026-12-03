@@ -41,6 +41,12 @@ def test_parse_and_format_vh_vl() -> None:
     vh2, vl2 = parse_vh_vl("['evqlvesggglvqpggslrl', 'diqmtqspsslsasvgdrvt']")
     assert (vh2, vl2) == (vh, vl)
 
+    # PyTDC TAP numpy-array string format (space-separated without comma) & ndarray
+    vh3, vl3 = parse_vh_vl("['EVQLVESGGGLVQPGGSLRL' 'DIQMTQSPSSLSASVGDRVT']")
+    assert (vh3, vl3) == (vh, vl)
+    vh4, vl4 = parse_vh_vl(np.array([vh, vl]))
+    assert (vh4, vl4) == (vh, vl)
+
     formatted = format_antibody_pair(vh, vl)
     assert formatted == f"{vh}</s>{vl}"
 
