@@ -10,6 +10,4 @@ build/
 *.egg-info/
 data_cache/
 checkpoints/
-results/*.png
-results/*.json
 .DS_Store

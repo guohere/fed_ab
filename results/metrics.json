@@ -1,0 +1,3031 @@
+{
+  "updated_at": "2026-12-03T11:57:41.590732+00:00",
+  "experiments": {
+    "local_only": {
+      "experiment_name": "local_only",
+      "method": "local_only",
+      "epochs": 8,
+      "split_metadata": {
+        "num_total": 2409,
+        "num_train": 1900,
+        "num_test": 509,
+        "num_clusters_total": 136,
+        "num_clusters_train": 6,
+        "num_clusters_test": 130,
+        "identity_threshold": 0.75,
+        "max_train_test_identity": 0.748031497001648,
+        "per_silo": {
+          "0": {
+            "num_samples": 616,
+            "num_clusters": 3,
+            "label_mean": 0.16883116883116883
+          },
+          "1": {
+            "num_samples": 455,
+            "num_clusters": 2,
+            "label_mean": 0.2989010989010989
+          },
+          "2": {
+            "num_samples": 622,
+            "num_clusters": 4,
+            "label_mean": 0.19614147909967847
+          },
+          "3": {
+            "num_samples": 207,
+            "num_clusters": 3,
+            "label_mean": 0.14009661835748793
+          }
+        },
+        "label_mean_std": 0.05990051286526758,
+        "label_mean_range": 0.15880448054361096
+      },
+      "per_silo": {
+        "0": {
+          "num_train_samples": 616,
+          "num_test_samples": 509,
+          "parameter_stats": {
+            "total_params": 149573722,
+            "trainable_params": 1845121,
+            "trainable_fraction": 0.012335863381135893,
+            "trainable_percent": 1.2335863381135892
+          },
+          "test_metrics": {
+            "auroc": 0.7255244755244756,
+            "auprc": 0.3667815623116652,
+            "spearman": 0.29935653635096404,
+            "ece": 0.11810546867505506,
+            "accuracy": 0.8192534381139489
+          },
+          "epochs": [
+            {
+              "epoch": 1,
+              "train_loss": 0.4964454460453677,
+              "test_loss": 0.4805817126876479,
+              "metrics": {
+                "auroc": 0.5638177611861822,
+                "auprc": 0.1975853989209414,
+                "spearman": 0.08471452542384485,
+                "ece": 0.056468191690201376,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.44087309612856285,
+              "test_loss": 0.5149303424100745,
+              "metrics": {
+                "auroc": 0.6277932593722069,
+                "auprc": 0.27996461708620163,
+                "spearman": 0.16963032141996676,
+                "ece": 0.15336611884516207,
+                "accuracy": 0.825147347740668
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.42063142185087327,
+              "test_loss": 0.48433875627742534,
+              "metrics": {
+                "auroc": 0.6309742888690257,
+                "auprc": 0.2569132705853092,
+                "spearman": 0.17385450326665786,
+                "ece": 0.07865471081087304,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.3977294579728857,
+              "test_loss": 0.44629086135412716,
+              "metrics": {
+                "auroc": 0.6927283243072717,
+                "auprc": 0.3064923315564372,
+                "spearman": 0.25582395100450234,
+                "ece": 0.057858495206401954,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.378858722843133,
+              "test_loss": 0.4534209347778313,
+              "metrics": {
+                "auroc": 0.6710657763289342,
+                "auprc": 0.2829264449965452,
+                "spearman": 0.22706935297286887,
+                "ece": 0.06891050507371223,
+                "accuracy": 0.8192534381139489
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.3713277719624631,
+              "test_loss": 0.4576407729525463,
+              "metrics": {
+                "auroc": 0.6552657868447342,
+                "auprc": 0.31791268694921837,
+                "spearman": 0.20609691655311563,
+                "ece": 0.049192364885671205,
+                "accuracy": 0.8153241650294696
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.31228962695443785,
+              "test_loss": 0.46915504166559996,
+              "metrics": {
+                "auroc": 0.7168883747831116,
+                "auprc": 0.34419524333047485,
+                "spearman": 0.2878928596462591,
+                "ece": 0.0939424511023261,
+                "accuracy": 0.8192534381139489
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.2915449955246665,
+              "test_loss": 0.5289432103718194,
+              "metrics": {
+                "auroc": 0.7255244755244756,
+                "auprc": 0.3667815623116652,
+                "spearman": 0.29935653635096404,
+                "ece": 0.11810546867505506,
+                "accuracy": 0.8192534381139489
+              }
+            }
+          ]
+        },
+        "1": {
+          "num_train_samples": 455,
+          "num_test_samples": 509,
+          "parameter_stats": {
+            "total_params": 149573722,
+            "trainable_params": 1845121,
+            "trainable_fraction": 0.012335863381135893,
+            "trainable_percent": 1.2335863381135892
+          },
+          "test_metrics": {
+            "auroc": 0.7107629212892371,
+            "auprc": 0.3863785573335594,
+            "spearman": 0.2797617745888686,
+            "ece": 0.1230892338780851,
+            "accuracy": 0.7897838899803536
+          },
+          "epochs": [
+            {
+              "epoch": 1,
+              "train_loss": 0.6275794555852702,
+              "test_loss": 0.46016300438897784,
+              "metrics": {
+                "auroc": 0.6507965718492035,
+                "auprc": 0.2853404851333858,
+                "spearman": 0.20016593901415777,
+                "ece": 0.017164668774557953,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.5254894447850657,
+              "test_loss": 0.47700353912379745,
+              "metrics": {
+                "auroc": 0.6728008833271991,
+                "auprc": 0.3059477700038714,
+                "spearman": 0.22937216074238137,
+                "ece": 0.09714866293436884,
+                "accuracy": 0.7701375245579568
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.43306930982149566,
+              "test_loss": 0.6130811473709661,
+              "metrics": {
+                "auroc": 0.6821993795678006,
+                "auprc": 0.306651615852483,
+                "spearman": 0.241848363523083,
+                "ece": 0.23353192942081594,
+                "accuracy": 0.6522593320235757
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.4448246977158955,
+              "test_loss": 0.4828353316938479,
+              "metrics": {
+                "auroc": 0.6929517850570481,
+                "auprc": 0.335371312653875,
+                "spearman": 0.25611948479536184,
+                "ece": 0.108255832274911,
+                "accuracy": 0.7662082514734774
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.36683197434131914,
+              "test_loss": 0.6107545886152151,
+              "metrics": {
+                "auroc": 0.6867474630632525,
+                "auprc": 0.33476134436591565,
+                "spearman": 0.247884098333651,
+                "ece": 0.23097896013840713,
+                "accuracy": 0.6424361493123772
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.32005329999949905,
+              "test_loss": 0.4918700395726502,
+              "metrics": {
+                "auroc": 0.7107629212892371,
+                "auprc": 0.3863785573335594,
+                "spearman": 0.2797617745888686,
+                "ece": 0.1230892338780851,
+                "accuracy": 0.7897838899803536
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.3111277940754707,
+              "test_loss": 0.5850859626337213,
+              "metrics": {
+                "auroc": 0.7104605920395395,
+                "auprc": 0.3644069982507503,
+                "spearman": 0.2793605969230117,
+                "ece": 0.18740546445715403,
+                "accuracy": 0.7151277013752456
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.24150888408933366,
+              "test_loss": 0.7782328238890073,
+              "metrics": {
+                "auroc": 0.6972895525527105,
+                "auprc": 0.3074017082964847,
+                "spearman": 0.2618779033338963,
+                "ece": 0.23804915302628854,
+                "accuracy": 0.6581532416502947
+              }
+            }
+          ]
+        },
+        "2": {
+          "num_train_samples": 622,
+          "num_test_samples": 509,
+          "parameter_stats": {
+            "total_params": 149573722,
+            "trainable_params": 1845121,
+            "trainable_fraction": 0.012335863381135893,
+            "trainable_percent": 1.2335863381135892
+          },
+          "test_metrics": {
+            "auroc": 0.681621010568379,
+            "auprc": 0.30193789032329904,
+            "spearman": 0.24108013624815813,
+            "ece": 0.1013605233962503,
+            "accuracy": 0.8015717092337917
+          },
+          "epochs": [
+            {
+              "epoch": 1,
+              "train_loss": 0.5752504214979828,
+              "test_loss": 0.4699606872611992,
+              "metrics": {
+                "auroc": 0.5556022924443977,
+                "auprc": 0.19358184258855315,
+                "spearman": 0.0738065432613157,
+                "ece": 0.03190016231274558,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.4723720767107041,
+              "test_loss": 0.4888527069555519,
+              "metrics": {
+                "auroc": 0.5239234449760766,
+                "auprc": 0.18000830610527235,
+                "spearman": 0.031755996678361265,
+                "ece": 0.07864511785900663,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.38024186043494,
+              "test_loss": 0.4907413479855581,
+              "metrics": {
+                "auroc": 0.6096403596403596,
+                "auprc": 0.23137361890255384,
+                "spearman": 0.14553393106316853,
+                "ece": 0.08150690524657725,
+                "accuracy": 0.7779960707269156
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.3320412588368658,
+              "test_loss": 0.6450471985785105,
+              "metrics": {
+                "auroc": 0.5745044429254955,
+                "auprc": 0.21075862402676568,
+                "spearman": 0.09889553680214101,
+                "ece": 0.14601176098896618,
+                "accuracy": 0.768172888015717
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.33593525035588306,
+              "test_loss": 0.7260859034853038,
+              "metrics": {
+                "auroc": 0.6276092328723908,
+                "auprc": 0.24552178222728138,
+                "spearman": 0.16938585163747483,
+                "ece": 0.15608908947418154,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.2419982991417888,
+              "test_loss": 0.4998303710945931,
+              "metrics": {
+                "auroc": 0.681621010568379,
+                "auprc": 0.30193789032329904,
+                "spearman": 0.24108013624815813,
+                "ece": 0.1013605233962503,
+                "accuracy": 0.8015717092337917
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.22711057132080054,
+              "test_loss": 0.6202613074325157,
+              "metrics": {
+                "auroc": 0.6624296755875703,
+                "auprc": 0.2833637995116937,
+                "spearman": 0.21560538849564495,
+                "ece": 0.1428756919965763,
+                "accuracy": 0.7996070726915521
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.1876346327340488,
+              "test_loss": 0.5662019964753996,
+              "metrics": {
+                "auroc": 0.6537278510962721,
+                "auprc": 0.2904137123665426,
+                "spearman": 0.2040547232609952,
+                "ece": 0.14450299201170913,
+                "accuracy": 0.7524557956777996
+              }
+            }
+          ]
+        },
+        "3": {
+          "num_train_samples": 207,
+          "num_test_samples": 509,
+          "parameter_stats": {
+            "total_params": 149573722,
+            "trainable_params": 1845121,
+            "trainable_fraction": 0.012335863381135893,
+            "trainable_percent": 1.2335863381135892
+          },
+          "test_metrics": {
+            "auroc": 0.6122824543877176,
+            "auprc": 0.22824128647876124,
+            "spearman": 0.14904108471573443,
+            "ece": 0.08392271030628377,
+            "accuracy": 0.8172888015717092
+          },
+          "epochs": [
+            {
+              "epoch": 1,
+              "train_loss": 0.49241493822295884,
+              "test_loss": 0.485254597394546,
+              "metrics": {
+                "auroc": 0.5469924812030075,
+                "auprc": 0.18891929076253583,
+                "spearman": 0.062377920158391754,
+                "ece": 0.06014361128591599,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 2,
+              "train_loss": 0.42035503951823655,
+              "test_loss": 0.4651407402133192,
+              "metrics": {
+                "auroc": 0.5855854671644145,
+                "auprc": 0.19820714934435607,
+                "spearman": 0.11360509170868793,
+                "ece": 0.03889534281372789,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 3,
+              "train_loss": 0.3525898591187841,
+              "test_loss": 0.5196324826340778,
+              "metrics": {
+                "auroc": 0.5654608549345392,
+                "auprc": 0.1928552845726112,
+                "spearman": 0.08689193205048523,
+                "ece": 0.101144157364701,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 4,
+              "train_loss": 0.2997243885256818,
+              "test_loss": 0.5589584492747114,
+              "metrics": {
+                "auroc": 0.5738866396761134,
+                "auprc": 0.19663548492909633,
+                "spearman": 0.09807592703033122,
+                "ece": 0.11868707323355386,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 5,
+              "train_loss": 0.2649755192839581,
+              "test_loss": 0.6512342123479412,
+              "metrics": {
+                "auroc": 0.5957463589042536,
+                "auprc": 0.20632044183262715,
+                "spearman": 0.12709203942657354,
+                "ece": 0.1552630876042754,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 6,
+              "train_loss": 0.22354421926581342,
+              "test_loss": 0.49243746642279485,
+              "metrics": {
+                "auroc": 0.6122824543877176,
+                "auprc": 0.22824128647876124,
+                "spearman": 0.14904108471573443,
+                "ece": 0.08392271030628377,
+                "accuracy": 0.8172888015717092
+              }
+            },
+            {
+              "epoch": 7,
+              "train_loss": 0.1953348446511416,
+              "test_loss": 0.6832167480455634,
+              "metrics": {
+                "auroc": 0.5731636784268364,
+                "auprc": 0.2097038521256478,
+                "spearman": 0.0971166025801466,
+                "ece": 0.14309836651815178,
+                "accuracy": 0.8212180746561886
+              }
+            },
+            {
+              "epoch": 8,
+              "train_loss": 0.31118211697265147,
+              "test_loss": 0.46014398307135157,
+              "metrics": {
+                "auroc": 0.6096535043903465,
+                "auprc": 0.21812388483577624,
+                "spearman": 0.14555189234871066,
+                "ece": 0.029266072631116462,
+                "accuracy": 0.8212180746561886
+              }
+            }
+          ]
+        }
+      },
+      "mean_test_metrics": {
+        "auroc": 0.6825477154424523,
+        "auprc": 0.32083482411182124,
+        "spearman": 0.24230988297593128,
+        "ece": 0.10661948406391857,
+        "accuracy": 0.8069744597249509
+      },
+      "std_test_metrics": {
+        "auroc": 0.04353494412864765,
+        "auprc": 0.06192281694549287,
+        "spearman": 0.05778742478384486,
+        "ece": 0.015378399687043545,
+        "accuracy": 0.012060932375057632
+      },
+      "full_config": {
+        "seed": 42,
+        "data": {
+          "dataset_name": "SAbDab_Chen",
+          "tap_label_name": "PSH",
+          "cache_dir": "data_cache",
+          "seq_identity_threshold": 0.75,
+          "test_fraction": 0.2,
+          "num_silos": 4,
+          "dirichlet_alpha": 0.5,
+          "max_length": 320,
+          "use_synthetic": false,
+          "synthetic_num_samples": 120
+        },
+        "model": {
+          "model_name": "facebook/esm2_t30_150M_UR50D",
+          "task_type": "classification",
+          "lora_r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.1,
+          "target_modules": [
+            "query",
+            "key",
+            "value"
+          ],
+          "head_dropout": 0.1,
+          "use_tiny_dummy_backbone": false
+        },
+        "training": {
+          "num_rounds": 15,
+          "local_epochs": 2,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "learning_rate": 0.0005,
+          "weight_decay": 0.01,
+          "grad_accum_steps": 1,
+          "use_amp_fp16": true,
+          "num_workers": 0
+        },
+        "federated": {
+          "fraction_fit": 1.0,
+          "min_fit_clients": 4,
+          "min_available_clients": 4,
+          "fedprox_mu": 0.0,
+          "dp_noise_multiplier": 0.0,
+          "dp_max_grad_norm": 1.0
+        },
+        "output": {
+          "results_dir": "{RESULTS_DIR}",
+          "metrics_file": "{RESULTS_DIR}/metrics.json",
+          "checkpoint_dir": "{CKPT_DIR}",
+          "save_every_round": true
+        }
+      }
+    },
+    "fedavg_150m": {
+      "experiment_name": "fedavg_150m",
+      "method": "fedavg",
+      "config": {
+        "model_name": "facebook/esm2_t30_150M_UR50D",
+        "task_type": "classification",
+        "lora_r": 16,
+        "num_rounds": 8,
+        "local_epochs": 1,
+        "batch_size": 16,
+        "learning_rate": 0.0005,
+        "fraction_fit": 1.0,
+        "fedprox_mu": 0.0,
+        "dp_noise_multiplier": 0.0,
+        "dp_max_grad_norm": 1.0,
+        "dirichlet_alpha": 0.5,
+        "seq_identity_threshold": 0.75
+      },
+      "parameter_stats": {
+        "total_params": 149573722,
+        "trainable_params": 1845121,
+        "trainable_fraction": 0.012335863381135893,
+        "trainable_percent": 1.2335863381135892
+      },
+      "split_metadata": {
+        "num_total": 2409,
+        "num_train": 1900,
+        "num_test": 509,
+        "num_clusters_total": 136,
+        "num_clusters_train": 6,
+        "num_clusters_test": 130,
+        "identity_threshold": 0.75,
+        "max_train_test_identity": 0.748031497001648,
+        "per_silo": {
+          "0": {
+            "num_samples": 616,
+            "num_clusters": 3,
+            "label_mean": 0.16883116883116883
+          },
+          "1": {
+            "num_samples": 455,
+            "num_clusters": 2,
+            "label_mean": 0.2989010989010989
+          },
+          "2": {
+            "num_samples": 622,
+            "num_clusters": 4,
+            "label_mean": 0.19614147909967847
+          },
+          "3": {
+            "num_samples": 207,
+            "num_clusters": 3,
+            "label_mean": 0.14009661835748793
+          }
+        },
+        "label_mean_std": 0.05990051286526758,
+        "label_mean_range": 0.15880448054361096
+      },
+      "governance": {
+        "passed": true,
+        "violations": [],
+        "warnings": [
+          "Silo 0 duplicate VH/VL fraction 0.287 exceeds policy threshold 0.050.",
+          "Silo 1 duplicate VH/VL fraction 0.305 exceeds policy threshold 0.050.",
+          "Silo 2 duplicate VH/VL fraction 0.450 exceeds policy threshold 0.050.",
+          "Silo 3 duplicate VH/VL fraction 0.353 exceeds policy threshold 0.050."
+        ],
+        "silo_summaries": {
+          "0": {
+            "num_samples": 616,
+            "duplicate_fraction": 0.2873,
+            "meets_min_cohort": true
+          },
+          "1": {
+            "num_samples": 455,
+            "duplicate_fraction": 0.3055,
+            "meets_min_cohort": true
+          },
+          "2": {
+            "num_samples": 622,
+            "duplicate_fraction": 0.4502,
+            "meets_min_cohort": true
+          },
+          "3": {
+            "num_samples": 207,
+            "duplicate_fraction": 0.3527,
+            "meets_min_cohort": true
+          }
+        },
+        "payload_bytes": 7380484,
+        "full_backbone_bytes": 598294888,
+        "bandwidth_reduction_pct": 98.766
+      },
+      "privacy": {
+        "dp_enabled": false,
+        "total_steps": 0,
+        "delta": 1e-05,
+        "epsilon": null,
+        "optimal_rdp_order": null,
+        "max_epsilon": 10.0,
+        "budget_exceeded": false
+      },
+      "audit_ledger_path": "/content/fed-ab-outputs/results/audit_log.jsonl",
+      "best_round": 6,
+      "best_metrics": {
+        "auroc": 0.7058730742941269,
+        "auprc": 0.30018956218372117,
+        "spearman": 0.27327097544179924,
+        "ece": 0.08540191350610879,
+        "accuracy": 0.7799607072691552
+      },
+      "checkpoint_best_dir": "/content/fed-ab-outputs/checkpoints/fedavg_150m/best",
+      "rounds": [
+        {
+          "round": 0,
+          "loss": 0.8005480818992046,
+          "metrics": {
+            "auroc": 0.4534675850465324,
+            "auprc": 0.16107460389965358,
+            "spearman": -0.06177852891145226,
+            "ece": 0.39471063819990176,
+            "accuracy": 0.1787819253438114
+          },
+          "active_silos": [],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a1636420796932111b965dcb298cd07985354047ac8bdaf1de22aceae26b7b26",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 1,
+          "loss": 0.48067527734226234,
+          "metrics": {
+            "auroc": 0.5718097691781903,
+            "auprc": 0.2059532826258425,
+            "spearman": 0.09532003580902064,
+            "ece": 0.06229543030144891,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "f00689db8d2732c81aa7b8d535dc9432192a842b778c077bb0c72cc01ce1fd0b",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 2,
+          "loss": 0.46939017162575936,
+          "metrics": {
+            "auroc": 0.6334455018665546,
+            "auprc": 0.2501029200764212,
+            "spearman": 0.1771328828299211,
+            "ece": 0.05778290574349214,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "df20259c71ebdc4dd2a7f1ff9e8c6352210937969dd4c213b2c888d1d94b19ed",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 3,
+          "loss": 0.45117270718154834,
+          "metrics": {
+            "auroc": 0.685340974814659,
+            "auprc": 0.2870324502528011,
+            "spearman": 0.24601742266570797,
+            "ece": 0.047425035877639986,
+            "accuracy": 0.8192534381139489
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "ecd495a32211307dc9941c5b07552a337f32da180da46b045a57eefdb1e13bf5",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 4,
+          "loss": 0.4698231172819269,
+          "metrics": {
+            "auroc": 0.6861033703138967,
+            "auprc": 0.3037077184671838,
+            "spearman": 0.24702943732740407,
+            "ece": 0.09314005314015687,
+            "accuracy": 0.8035363457760314
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a5ef82f29eaff93b3340b5c60020e6e375b35aa5196255e47f7cbee4f54be059",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 5,
+          "loss": 0.4599478880642439,
+          "metrics": {
+            "auroc": 0.6946868920553132,
+            "auprc": 0.31716845129237337,
+            "spearman": 0.2584230349775407,
+            "ece": 0.08785982263111647,
+            "accuracy": 0.7976424361493124
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a3fd47cde2d063767fb632022320e8f56be87aedbd1ad26b2040c15c0aa70e9b",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 6,
+          "loss": 0.4694085350673653,
+          "metrics": {
+            "auroc": 0.7058730742941269,
+            "auprc": 0.30018956218372117,
+            "spearman": 0.27327097544179924,
+            "ece": 0.08540191350610879,
+            "accuracy": 0.7799607072691552
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "9f8515f37cf460f2d73a17a182c44f333bffa2b4155b025b09d4e37f7c913dd9",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 7,
+          "loss": 0.4914520871194266,
+          "metrics": {
+            "auroc": 0.6881802408118198,
+            "auprc": 0.28776408065289,
+            "spearman": 0.24978598425856277,
+            "ece": 0.10510245662306988,
+            "accuracy": 0.7917485265225933
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "fd37b6a47d912afc12c89c008d3a60ee5497266cd2ff23bd576af76186f0c72d",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 8,
+          "loss": 0.5269254042029615,
+          "metrics": {
+            "auroc": 0.7053867185446132,
+            "auprc": 0.2976417228174108,
+            "spearman": 0.27262551634356313,
+            "ece": 0.11949902292787441,
+            "accuracy": 0.7897838899803536
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "e4886b5f2ab338aa98cc89a34a27276b23306a3e3bee14463ed78506c913ec35",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        }
+      ],
+      "full_config": {
+        "seed": 42,
+        "data": {
+          "dataset_name": "SAbDab_Chen",
+          "tap_label_name": "PSH",
+          "cache_dir": "data_cache",
+          "seq_identity_threshold": 0.75,
+          "test_fraction": 0.2,
+          "num_silos": 4,
+          "dirichlet_alpha": 0.5,
+          "max_length": 320,
+          "use_synthetic": false,
+          "synthetic_num_samples": 120
+        },
+        "model": {
+          "model_name": "facebook/esm2_t30_150M_UR50D",
+          "task_type": "classification",
+          "lora_r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.1,
+          "target_modules": [
+            "query",
+            "key",
+            "value"
+          ],
+          "head_dropout": 0.1,
+          "use_tiny_dummy_backbone": false
+        },
+        "training": {
+          "num_rounds": 8,
+          "local_epochs": 1,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "learning_rate": 0.0005,
+          "weight_decay": 0.01,
+          "grad_accum_steps": 1,
+          "use_amp_fp16": true,
+          "num_workers": 0
+        },
+        "federated": {
+          "fraction_fit": 1.0,
+          "min_fit_clients": 4,
+          "min_available_clients": 4,
+          "fedprox_mu": 0.0,
+          "dp_noise_multiplier": 0.0,
+          "dp_max_grad_norm": 1.0
+        },
+        "output": {
+          "results_dir": "/content/fed-ab-outputs/results",
+          "metrics_file": "/content/fed-ab-outputs/results/metrics.json",
+          "checkpoint_dir": "/content/fed-ab-outputs/checkpoints",
+          "save_every_round": true
+        }
+      }
+    },
+    "centralized": {
+      "experiment_name": "centralized",
+      "method": "centralized",
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 0.47403880727918524,
+          "test_loss": 0.4846630530881975,
+          "metrics": {
+            "auroc": 0.702586886797413,
+            "auprc": 0.32207204835197584,
+            "spearman": 0.2689090057728458,
+            "ece": 0.13513309501243248,
+            "accuracy": 0.7858546168958742
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3913531912314264,
+          "test_loss": 0.4869602774004571,
+          "metrics": {
+            "auroc": 0.7467401020032598,
+            "auprc": 0.3410567174134643,
+            "spearman": 0.3275175424408514,
+            "ece": 0.10331454773548779,
+            "accuracy": 0.8172888015717092
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.33509064250870757,
+          "test_loss": 0.5668386697534962,
+          "metrics": {
+            "auroc": 0.7310847047689153,
+            "auprc": 0.3511443203884577,
+            "spearman": 0.3067371187945925,
+            "ece": 0.13163196174007036,
+            "accuracy": 0.825147347740668
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.323158179678415,
+          "test_loss": 0.4239152488399348,
+          "metrics": {
+            "auroc": 0.770887007729113,
+            "auprc": 0.4185304599455346,
+            "spearman": 0.3595700303041926,
+            "ece": 0.08062786484514098,
+            "accuracy": 0.7897838899803536
+          }
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.2917863055122526,
+          "test_loss": 0.4067880039950485,
+          "metrics": {
+            "auroc": 0.8265550239234449,
+            "auprc": 0.47326456172487524,
+            "spearman": 0.43346144551545196,
+            "ece": 0.07731664391538251,
+            "accuracy": 0.831041257367387
+          }
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.25978678267253075,
+          "test_loss": 0.4561724872977888,
+          "metrics": {
+            "auroc": 0.8094537041905463,
+            "auprc": 0.4402942541670587,
+            "spearman": 0.41076145379263546,
+            "ece": 0.1060661215679116,
+            "accuracy": 0.8271119842829077
+          }
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.22191031782250656,
+          "test_loss": 0.5165113611750612,
+          "metrics": {
+            "auroc": 0.8138834849361165,
+            "auprc": 0.46029387200267985,
+            "spearman": 0.4166429650235123,
+            "ece": 0.1314112845010514,
+            "accuracy": 0.8153241650294696
+          }
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.22188985727335278,
+          "test_loss": 0.5514832471583353,
+          "metrics": {
+            "auroc": 0.8023161049476839,
+            "auprc": 0.4315242523482782,
+            "spearman": 0.401287357672321,
+            "ece": 0.12539739880440043,
+            "accuracy": 0.8133595284872298
+          }
+        }
+      ],
+      "split_metadata": {
+        "num_total": 2409,
+        "num_train": 1900,
+        "num_test": 509,
+        "num_clusters_total": 136,
+        "num_clusters_train": 6,
+        "num_clusters_test": 130,
+        "identity_threshold": 0.75,
+        "max_train_test_identity": 0.748031497001648,
+        "per_silo": {
+          "0": {
+            "num_samples": 616,
+            "num_clusters": 3,
+            "label_mean": 0.16883116883116883
+          },
+          "1": {
+            "num_samples": 455,
+            "num_clusters": 2,
+            "label_mean": 0.2989010989010989
+          },
+          "2": {
+            "num_samples": 622,
+            "num_clusters": 4,
+            "label_mean": 0.19614147909967847
+          },
+          "3": {
+            "num_samples": 207,
+            "num_clusters": 3,
+            "label_mean": 0.14009661835748793
+          }
+        },
+        "label_mean_std": 0.05990051286526758,
+        "label_mean_range": 0.15880448054361096
+      },
+      "num_train_samples": 1900,
+      "num_test_samples": 509,
+      "parameter_stats": {
+        "total_params": 149573722,
+        "trainable_params": 1845121,
+        "trainable_fraction": 0.012335863381135893,
+        "trainable_percent": 1.2335863381135892
+      },
+      "test_metrics": {
+        "auroc": 0.8265550239234449,
+        "auprc": 0.47326456172487524,
+        "spearman": 0.43346144551545196,
+        "ece": 0.07731664391538251,
+        "accuracy": 0.831041257367387
+      },
+      "checkpoint_best_dir": "{CKPT_DIR}/centralized/best",
+      "full_config": {
+        "seed": 42,
+        "data": {
+          "dataset_name": "SAbDab_Chen",
+          "tap_label_name": "PSH",
+          "cache_dir": "data_cache",
+          "seq_identity_threshold": 0.75,
+          "test_fraction": 0.2,
+          "num_silos": 4,
+          "dirichlet_alpha": 0.5,
+          "max_length": 320,
+          "use_synthetic": false,
+          "synthetic_num_samples": 120
+        },
+        "model": {
+          "model_name": "facebook/esm2_t30_150M_UR50D",
+          "task_type": "classification",
+          "lora_r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.1,
+          "target_modules": [
+            "query",
+            "key",
+            "value"
+          ],
+          "head_dropout": 0.1,
+          "use_tiny_dummy_backbone": false
+        },
+        "training": {
+          "num_rounds": 15,
+          "local_epochs": 2,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "learning_rate": 0.0005,
+          "weight_decay": 0.01,
+          "grad_accum_steps": 1,
+          "use_amp_fp16": true,
+          "num_workers": 0
+        },
+        "federated": {
+          "fraction_fit": 1.0,
+          "min_fit_clients": 4,
+          "min_available_clients": 4,
+          "fedprox_mu": 0.0,
+          "dp_noise_multiplier": 0.0,
+          "dp_max_grad_norm": 1.0
+        },
+        "output": {
+          "results_dir": "{RESULTS_DIR}",
+          "metrics_file": "{RESULTS_DIR}/metrics.json",
+          "checkpoint_dir": "{CKPT_DIR}",
+          "save_every_round": true
+        }
+      }
+    },
+    "fedprox_150m": {
+      "experiment_name": "fedprox_150m",
+      "method": "fedprox",
+      "config": {
+        "model_name": "facebook/esm2_t30_150M_UR50D",
+        "task_type": "classification",
+        "lora_r": 16,
+        "num_rounds": 8,
+        "local_epochs": 1,
+        "batch_size": 16,
+        "learning_rate": 0.0005,
+        "fraction_fit": 1.0,
+        "fedprox_mu": 0.05,
+        "dp_noise_multiplier": 0.0,
+        "dp_max_grad_norm": 1.0,
+        "dirichlet_alpha": 0.5,
+        "seq_identity_threshold": 0.75
+      },
+      "parameter_stats": {
+        "total_params": 149573722,
+        "trainable_params": 1845121,
+        "trainable_fraction": 0.012335863381135893,
+        "trainable_percent": 1.2335863381135892
+      },
+      "split_metadata": {
+        "num_total": 2409,
+        "num_train": 1900,
+        "num_test": 509,
+        "num_clusters_total": 136,
+        "num_clusters_train": 6,
+        "num_clusters_test": 130,
+        "identity_threshold": 0.75,
+        "max_train_test_identity": 0.748031497001648,
+        "per_silo": {
+          "0": {
+            "num_samples": 616,
+            "num_clusters": 3,
+            "label_mean": 0.16883116883116883
+          },
+          "1": {
+            "num_samples": 455,
+            "num_clusters": 2,
+            "label_mean": 0.2989010989010989
+          },
+          "2": {
+            "num_samples": 622,
+            "num_clusters": 4,
+            "label_mean": 0.19614147909967847
+          },
+          "3": {
+            "num_samples": 207,
+            "num_clusters": 3,
+            "label_mean": 0.14009661835748793
+          }
+        },
+        "label_mean_std": 0.05990051286526758,
+        "label_mean_range": 0.15880448054361096
+      },
+      "governance": {
+        "passed": true,
+        "violations": [],
+        "warnings": [
+          "Silo 0 duplicate VH/VL fraction 0.287 exceeds policy threshold 0.050.",
+          "Silo 1 duplicate VH/VL fraction 0.305 exceeds policy threshold 0.050.",
+          "Silo 2 duplicate VH/VL fraction 0.450 exceeds policy threshold 0.050.",
+          "Silo 3 duplicate VH/VL fraction 0.353 exceeds policy threshold 0.050."
+        ],
+        "silo_summaries": {
+          "0": {
+            "num_samples": 616,
+            "duplicate_fraction": 0.2873,
+            "meets_min_cohort": true
+          },
+          "1": {
+            "num_samples": 455,
+            "duplicate_fraction": 0.3055,
+            "meets_min_cohort": true
+          },
+          "2": {
+            "num_samples": 622,
+            "duplicate_fraction": 0.4502,
+            "meets_min_cohort": true
+          },
+          "3": {
+            "num_samples": 207,
+            "duplicate_fraction": 0.3527,
+            "meets_min_cohort": true
+          }
+        },
+        "payload_bytes": 7380484,
+        "full_backbone_bytes": 598294888,
+        "bandwidth_reduction_pct": 98.766
+      },
+      "privacy": {
+        "dp_enabled": false,
+        "total_steps": 0,
+        "delta": 1e-05,
+        "epsilon": null,
+        "optimal_rdp_order": null,
+        "max_epsilon": 10.0,
+        "budget_exceeded": false
+      },
+      "audit_ledger_path": "/content/fed-ab-outputs/results/audit_log.jsonl",
+      "best_round": 8,
+      "best_metrics": {
+        "auroc": 0.7084494452915506,
+        "auprc": 0.3301298550727324,
+        "spearman": 0.27669087656886376,
+        "ece": 0.050459376486907535,
+        "accuracy": 0.8153241650294696
+      },
+      "checkpoint_best_dir": "/content/fed-ab-outputs/checkpoints/fedprox_150m/best",
+      "rounds": [
+        {
+          "round": 0,
+          "loss": 0.8005480818992046,
+          "metrics": {
+            "auroc": 0.4534675850465324,
+            "auprc": 0.16107460389965358,
+            "spearman": -0.06177852891145226,
+            "ece": 0.39471063819990176,
+            "accuracy": 0.1787819253438114
+          },
+          "active_silos": [],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a1636420796932111b965dcb298cd07985354047ac8bdaf1de22aceae26b7b26",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 1,
+          "loss": 0.4709912645090774,
+          "metrics": {
+            "auroc": 0.48841947526158047,
+            "auprc": 0.16697129082268025,
+            "spearman": -0.015371985352537537,
+            "ece": 0.023387856474091338,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "9bc63de8b7c1c0f4fbea96d0e0f159b0f6542e50e981ea97a4dcc9f98b426482",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 2,
+          "loss": 0.4665586929658541,
+          "metrics": {
+            "auroc": 0.5797623429202376,
+            "auprc": 0.22951276892808414,
+            "spearman": 0.10587682038620573,
+            "ece": 0.004287090189096264,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "339d22aa8658170f12cff66e05f9ce9e531fa0ca97e475d5aa23fec236629d1e",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 3,
+          "loss": 0.46334366678957384,
+          "metrics": {
+            "auroc": 0.6235737946264261,
+            "auprc": 0.2701938546771246,
+            "spearman": 0.16403095519184263,
+            "ece": 0.018427341063973486,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "23c4abce6f6ab97775f770420f41c9b26f8b30e01db420d6b712acae8c82c73a",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 4,
+          "loss": 0.4609912984029249,
+          "metrics": {
+            "auroc": 0.6369025711130973,
+            "auprc": 0.2821359478034021,
+            "spearman": 0.1817235794081066,
+            "ece": 0.03476185976639243,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "81af69ab04add774ab253089cafc714b70d5c26413bf77c877066751fb63a6a2",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 5,
+          "loss": 0.45240545009348854,
+          "metrics": {
+            "auroc": 0.6619696093380304,
+            "auprc": 0.2907705861336336,
+            "spearman": 0.21499489797340632,
+            "ece": 0.03947649582898452,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a9e3730526f1752401e6c7d5b55bcf52254b520780494026dc1c1a23cd6a0d59",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 6,
+          "loss": 0.4423013351169691,
+          "metrics": {
+            "auroc": 0.6865502918134496,
+            "auprc": 0.31322716694717306,
+            "spearman": 0.24762365114380785,
+            "ece": 0.03458642865913557,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a7a6069a76f529815ebce02880397182803281d49620a2513a2af5236cdee22e",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 7,
+          "loss": 0.4639920895015327,
+          "metrics": {
+            "auroc": 0.7055444555444557,
+            "auprc": 0.3225430432384669,
+            "spearman": 0.27283528379186733,
+            "ece": 0.07943236944951805,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "563c2a7fb2afcf6aaa5fe703d77323932cf2773de52ec749fe9ddd790f029209",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 8,
+          "loss": 0.4408686799244234,
+          "metrics": {
+            "auroc": 0.7084494452915506,
+            "auprc": 0.3301298550727324,
+            "spearman": 0.27669087656886376,
+            "ece": 0.050459376486907535,
+            "accuracy": 0.8153241650294696
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "2b279269cc48f248948ee48f9853afc318ba04bf2125fee9cf39f34e94a3617d",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        }
+      ],
+      "full_config": {
+        "seed": 42,
+        "data": {
+          "dataset_name": "SAbDab_Chen",
+          "tap_label_name": "PSH",
+          "cache_dir": "data_cache",
+          "seq_identity_threshold": 0.75,
+          "test_fraction": 0.2,
+          "num_silos": 4,
+          "dirichlet_alpha": 0.5,
+          "max_length": 320,
+          "use_synthetic": false,
+          "synthetic_num_samples": 120
+        },
+        "model": {
+          "model_name": "facebook/esm2_t30_150M_UR50D",
+          "task_type": "classification",
+          "lora_r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.1,
+          "target_modules": [
+            "query",
+            "key",
+            "value"
+          ],
+          "head_dropout": 0.1,
+          "use_tiny_dummy_backbone": false
+        },
+        "training": {
+          "num_rounds": 8,
+          "local_epochs": 1,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "learning_rate": 0.0005,
+          "weight_decay": 0.01,
+          "grad_accum_steps": 1,
+          "use_amp_fp16": true,
+          "num_workers": 0
+        },
+        "federated": {
+          "fraction_fit": 1.0,
+          "min_fit_clients": 4,
+          "min_available_clients": 4,
+          "fedprox_mu": 0.05,
+          "dp_noise_multiplier": 0.0,
+          "dp_max_grad_norm": 1.0
+        },
+        "output": {
+          "results_dir": "/content/fed-ab-outputs/results",
+          "metrics_file": "/content/fed-ab-outputs/results/metrics.json",
+          "checkpoint_dir": "/content/fed-ab-outputs/checkpoints",
+          "save_every_round": true
+        }
+      }
+    },
+    "fedprox_dp_0p1": {
+      "experiment_name": "fedprox_dp_0p1",
+      "method": "fedprox",
+      "config": {
+        "model_name": "facebook/esm2_t30_150M_UR50D",
+        "task_type": "classification",
+        "lora_r": 16,
+        "num_rounds": 8,
+        "local_epochs": 1,
+        "batch_size": 16,
+        "learning_rate": 0.0005,
+        "fraction_fit": 1.0,
+        "fedprox_mu": 0.05,
+        "dp_noise_multiplier": 0.1,
+        "dp_max_grad_norm": 1.0,
+        "dirichlet_alpha": 0.5,
+        "seq_identity_threshold": 0.75
+      },
+      "parameter_stats": {
+        "total_params": 149573722,
+        "trainable_params": 1845121,
+        "trainable_fraction": 0.012335863381135893,
+        "trainable_percent": 1.2335863381135892
+      },
+      "split_metadata": {
+        "num_total": 2409,
+        "num_train": 1900,
+        "num_test": 509,
+        "num_clusters_total": 136,
+        "num_clusters_train": 6,
+        "num_clusters_test": 130,
+        "identity_threshold": 0.75,
+        "max_train_test_identity": 0.748031497001648,
+        "per_silo": {
+          "0": {
+            "num_samples": 616,
+            "num_clusters": 3,
+            "label_mean": 0.16883116883116883
+          },
+          "1": {
+            "num_samples": 455,
+            "num_clusters": 2,
+            "label_mean": 0.2989010989010989
+          },
+          "2": {
+            "num_samples": 622,
+            "num_clusters": 4,
+            "label_mean": 0.19614147909967847
+          },
+          "3": {
+            "num_samples": 207,
+            "num_clusters": 3,
+            "label_mean": 0.14009661835748793
+          }
+        },
+        "label_mean_std": 0.05990051286526758,
+        "label_mean_range": 0.15880448054361096
+      },
+      "governance": {
+        "passed": true,
+        "violations": [],
+        "warnings": [
+          "Silo 0 duplicate VH/VL fraction 0.287 exceeds policy threshold 0.050.",
+          "Silo 1 duplicate VH/VL fraction 0.305 exceeds policy threshold 0.050.",
+          "Silo 2 duplicate VH/VL fraction 0.450 exceeds policy threshold 0.050.",
+          "Silo 3 duplicate VH/VL fraction 0.353 exceeds policy threshold 0.050."
+        ],
+        "silo_summaries": {
+          "0": {
+            "num_samples": 616,
+            "duplicate_fraction": 0.2873,
+            "meets_min_cohort": true
+          },
+          "1": {
+            "num_samples": 455,
+            "duplicate_fraction": 0.3055,
+            "meets_min_cohort": true
+          },
+          "2": {
+            "num_samples": 622,
+            "duplicate_fraction": 0.4502,
+            "meets_min_cohort": true
+          },
+          "3": {
+            "num_samples": 207,
+            "duplicate_fraction": 0.3527,
+            "meets_min_cohort": true
+          }
+        },
+        "payload_bytes": 7380484,
+        "full_backbone_bytes": 598294888,
+        "bandwidth_reduction_pct": 98.766
+      },
+      "privacy": {
+        "dp_enabled": true,
+        "total_steps": 312,
+        "delta": 1e-05,
+        "epsilon": 29613.9918,
+        "optimal_rdp_order": 2.0,
+        "max_epsilon": 10.0,
+        "budget_exceeded": true
+      },
+      "audit_ledger_path": "/content/fed-ab-outputs/results/audit_log.jsonl",
+      "best_round": 8,
+      "best_metrics": {
+        "auroc": 0.6690151953309849,
+        "auprc": 0.2761232821461279,
+        "spearman": 0.22434949877452778,
+        "ece": 0.04397409135559921,
+        "accuracy": 0.8212180746561886
+      },
+      "checkpoint_best_dir": "/content/fed-ab-outputs/checkpoints/fedprox_dp_0p1/best",
+      "rounds": [
+        {
+          "round": 0,
+          "loss": 0.8005480818992046,
+          "metrics": {
+            "auroc": 0.4534675850465324,
+            "auprc": 0.16107460389965358,
+            "spearman": -0.06177852891145226,
+            "ece": 0.39471063819990176,
+            "accuracy": 0.1787819253438114
+          },
+          "active_silos": [],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a1636420796932111b965dcb298cd07985354047ac8bdaf1de22aceae26b7b26",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 1,
+          "loss": 0.4733157708860334,
+          "metrics": {
+            "auroc": 0.45476891529523106,
+            "auprc": 0.15516479738741545,
+            "spearman": -0.0600395641124285,
+            "ece": 0.033418726593197445,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 39,
+            "delta": 1e-05,
+            "epsilon": 3711.8228,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "3af26398f42894aeb31789917d494e8967277afb06228c096b7e3bb4564206a5",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 2,
+          "loss": 0.4703694730118825,
+          "metrics": {
+            "auroc": 0.5103712077396289,
+            "auprc": 0.17818028043254902,
+            "spearman": 0.013766917775226763,
+            "ece": 0.013546207330550097,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 78,
+            "delta": 1e-05,
+            "epsilon": 7412.1326,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "425766ba006c9378e2ca16a4a0789810e6d5b0e59a795a224262fae448744fa0",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 3,
+          "loss": 0.4686621332683826,
+          "metrics": {
+            "auroc": 0.568563015931437,
+            "auprc": 0.21365056831764898,
+            "spearman": 0.09101036698138643,
+            "ece": 0.020795121408398842,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 117,
+            "delta": 1e-05,
+            "epsilon": 11112.4425,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "48034ce4af54063b11ddd84a5e850881a0c0e74a6fbe0691a4c26961eda7228d",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 4,
+          "loss": 0.46655340027247055,
+          "metrics": {
+            "auroc": 0.6107970976392029,
+            "auprc": 0.2512563567888728,
+            "spearman": 0.1470717391299319,
+            "ece": 0.02280376561732564,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 156,
+            "delta": 1e-05,
+            "epsilon": 14812.7523,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "b329cde27b2242945167fc1faf932ae22b0506dba172d0f932fb9c5c120f7565",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 5,
+          "loss": 0.4651725791643551,
+          "metrics": {
+            "auroc": 0.6364293601135705,
+            "auprc": 0.2681561484662822,
+            "spearman": 0.18109634041179665,
+            "ece": 0.027072749109774086,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 195,
+            "delta": 1e-05,
+            "epsilon": 18513.0622,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "6abeca53163ac9b08f448f05a85a1fee0efcf5d353a40e3a421fca4f3790fa48",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 6,
+          "loss": 0.4641204628002901,
+          "metrics": {
+            "auroc": 0.6519007308480993,
+            "auprc": 0.27228499054000954,
+            "spearman": 0.201632437857729,
+            "ece": 0.03128357533153242,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 234,
+            "delta": 1e-05,
+            "epsilon": 22213.3721,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "235ae71235e4f3f0a16f8b8e4c12cf408357a0b8591fddb82cb306647fe24fc0",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 7,
+          "loss": 0.46340810860304094,
+          "metrics": {
+            "auroc": 0.6616804248383195,
+            "auprc": 0.2730879297837605,
+            "spearman": 0.2146131208196879,
+            "ece": 0.039034800351485766,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 273,
+            "delta": 1e-05,
+            "epsilon": 25913.6819,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "9ba6f0f571d6624bd96645522e213f9a9862bd8a2b3ec4fd4b3f1181f7208d19",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 8,
+          "loss": 0.4629746488128992,
+          "metrics": {
+            "auroc": 0.6690151953309849,
+            "auprc": 0.2761232821461279,
+            "spearman": 0.22434949877452778,
+            "ece": 0.04397409135559921,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 312,
+            "delta": 1e-05,
+            "epsilon": 29613.9918,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "72a2b110ccd2463aa656866d5b7b39b226b862b45e3d9f7c6f0004220ab9aaf1",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        }
+      ],
+      "full_config": {
+        "seed": 42,
+        "data": {
+          "dataset_name": "SAbDab_Chen",
+          "tap_label_name": "PSH",
+          "cache_dir": "data_cache",
+          "seq_identity_threshold": 0.75,
+          "test_fraction": 0.2,
+          "num_silos": 4,
+          "dirichlet_alpha": 0.5,
+          "max_length": 320,
+          "use_synthetic": false,
+          "synthetic_num_samples": 120
+        },
+        "model": {
+          "model_name": "facebook/esm2_t30_150M_UR50D",
+          "task_type": "classification",
+          "lora_r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.1,
+          "target_modules": [
+            "query",
+            "key",
+            "value"
+          ],
+          "head_dropout": 0.1,
+          "use_tiny_dummy_backbone": false
+        },
+        "training": {
+          "num_rounds": 8,
+          "local_epochs": 1,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "learning_rate": 0.0005,
+          "weight_decay": 0.01,
+          "grad_accum_steps": 1,
+          "use_amp_fp16": true,
+          "num_workers": 0
+        },
+        "federated": {
+          "fraction_fit": 1.0,
+          "min_fit_clients": 4,
+          "min_available_clients": 4,
+          "fedprox_mu": 0.05,
+          "dp_noise_multiplier": 0.1,
+          "dp_max_grad_norm": 1.0
+        },
+        "output": {
+          "results_dir": "/content/fed-ab-outputs/results",
+          "metrics_file": "/content/fed-ab-outputs/results/metrics.json",
+          "checkpoint_dir": "/content/fed-ab-outputs/checkpoints",
+          "save_every_round": true
+        }
+      }
+    },
+    "fedprox_dp_0p5": {
+      "experiment_name": "fedprox_dp_0p5",
+      "method": "fedprox",
+      "config": {
+        "model_name": "facebook/esm2_t30_150M_UR50D",
+        "task_type": "classification",
+        "lora_r": 16,
+        "num_rounds": 8,
+        "local_epochs": 1,
+        "batch_size": 16,
+        "learning_rate": 0.0005,
+        "fraction_fit": 1.0,
+        "fedprox_mu": 0.05,
+        "dp_noise_multiplier": 0.5,
+        "dp_max_grad_norm": 1.0,
+        "dirichlet_alpha": 0.5,
+        "seq_identity_threshold": 0.75
+      },
+      "parameter_stats": {
+        "total_params": 149573722,
+        "trainable_params": 1845121,
+        "trainable_fraction": 0.012335863381135893,
+        "trainable_percent": 1.2335863381135892
+      },
+      "split_metadata": {
+        "num_total": 2409,
+        "num_train": 1900,
+        "num_test": 509,
+        "num_clusters_total": 136,
+        "num_clusters_train": 6,
+        "num_clusters_test": 130,
+        "identity_threshold": 0.75,
+        "max_train_test_identity": 0.748031497001648,
+        "per_silo": {
+          "0": {
+            "num_samples": 616,
+            "num_clusters": 3,
+            "label_mean": 0.16883116883116883
+          },
+          "1": {
+            "num_samples": 455,
+            "num_clusters": 2,
+            "label_mean": 0.2989010989010989
+          },
+          "2": {
+            "num_samples": 622,
+            "num_clusters": 4,
+            "label_mean": 0.19614147909967847
+          },
+          "3": {
+            "num_samples": 207,
+            "num_clusters": 3,
+            "label_mean": 0.14009661835748793
+          }
+        },
+        "label_mean_std": 0.05990051286526758,
+        "label_mean_range": 0.15880448054361096
+      },
+      "governance": {
+        "passed": true,
+        "violations": [],
+        "warnings": [
+          "Silo 0 duplicate VH/VL fraction 0.287 exceeds policy threshold 0.050.",
+          "Silo 1 duplicate VH/VL fraction 0.305 exceeds policy threshold 0.050.",
+          "Silo 2 duplicate VH/VL fraction 0.450 exceeds policy threshold 0.050.",
+          "Silo 3 duplicate VH/VL fraction 0.353 exceeds policy threshold 0.050."
+        ],
+        "silo_summaries": {
+          "0": {
+            "num_samples": 616,
+            "duplicate_fraction": 0.2873,
+            "meets_min_cohort": true
+          },
+          "1": {
+            "num_samples": 455,
+            "duplicate_fraction": 0.3055,
+            "meets_min_cohort": true
+          },
+          "2": {
+            "num_samples": 622,
+            "duplicate_fraction": 0.4502,
+            "meets_min_cohort": true
+          },
+          "3": {
+            "num_samples": 207,
+            "duplicate_fraction": 0.3527,
+            "meets_min_cohort": true
+          }
+        },
+        "payload_bytes": 7380484,
+        "full_backbone_bytes": 598294888,
+        "bandwidth_reduction_pct": 98.766
+      },
+      "privacy": {
+        "dp_enabled": true,
+        "total_steps": 312,
+        "delta": 1e-05,
+        "epsilon": 98.1861,
+        "optimal_rdp_order": 2.0,
+        "max_epsilon": 10.0,
+        "budget_exceeded": true
+      },
+      "audit_ledger_path": "/content/fed-ab-outputs/results/audit_log.jsonl",
+      "best_round": 8,
+      "best_metrics": {
+        "auroc": 0.6170671433829329,
+        "auprc": 0.26772662608005643,
+        "spearman": 0.15539502473884223,
+        "ece": 0.014180541272716127,
+        "accuracy": 0.8212180746561886
+      },
+      "checkpoint_best_dir": "/content/fed-ab-outputs/checkpoints/fedprox_dp_0p5/best",
+      "rounds": [
+        {
+          "round": 0,
+          "loss": 0.8005480818992046,
+          "metrics": {
+            "auroc": 0.4534675850465324,
+            "auprc": 0.16107460389965358,
+            "spearman": -0.06177852891145226,
+            "ece": 0.39471063819990176,
+            "accuracy": 0.1787819253438114
+          },
+          "active_silos": [],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a1636420796932111b965dcb298cd07985354047ac8bdaf1de22aceae26b7b26",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 1,
+          "loss": 0.4740810469232046,
+          "metrics": {
+            "auroc": 0.43552500131447497,
+            "auprc": 0.1495982782745987,
+            "spearman": -0.08558348996169124,
+            "ece": 0.038986955504052054,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 39,
+            "delta": 1e-05,
+            "epsilon": 22.3471,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "46a914bc79803d9bade6ce46f2d10c572aac6ae7632350f9968a7e9528c147e1",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 2,
+          "loss": 0.47203334814673087,
+          "metrics": {
+            "auroc": 0.4660076765339924,
+            "auprc": 0.1609485054744396,
+            "spearman": -0.045121729326643406,
+            "ece": 0.021600689541380145,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 78,
+            "delta": 1e-05,
+            "epsilon": 33.1812,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "7747534d293935d91061943286f3e4fab69cf1e43cf403db49a3dc5fe37c1507",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 3,
+          "loss": 0.4701729929166131,
+          "metrics": {
+            "auroc": 0.4971344445028656,
+            "auprc": 0.17676360693826637,
+            "spearman": -0.0038037245977379564,
+            "ece": 0.012061937853020616,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 117,
+            "delta": 1e-05,
+            "epsilon": 44.0154,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "fb52631ba0797846f174c32ca76c1092996f574af8058be3007893f4f0c9e66b",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 4,
+          "loss": 0.46853563511535556,
+          "metrics": {
+            "auroc": 0.5309690309690309,
+            "auprc": 0.20794398340125098,
+            "spearman": 0.041108566580172576,
+            "ece": 0.004491899711444012,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 156,
+            "delta": 1e-05,
+            "epsilon": 54.8495,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "b00940ff721505af963c19f9436533e768e09aa980a215fdf2028e61786cb95a",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 5,
+          "loss": 0.4670660964749417,
+          "metrics": {
+            "auroc": 0.5602292444397707,
+            "auprc": 0.23537753315054055,
+            "spearman": 0.07994930840219475,
+            "ece": 0.006447183125613951,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 195,
+            "delta": 1e-05,
+            "epsilon": 65.6837,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "b3a1d91f5b3344d150ff255fe6b2001c622d021b9aa83fa70fd01c6159d5df4e",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 6,
+          "loss": 0.46577029524477154,
+          "metrics": {
+            "auroc": 0.5865976129134025,
+            "auprc": 0.25669264741144177,
+            "spearman": 0.1149497626342659,
+            "ece": 0.00892887977345286,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 234,
+            "delta": 1e-05,
+            "epsilon": 76.5178,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "f47c85d147adc8de23ffa44f7f869faf5a4fe5163af0aadc934280edff9be2de",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 7,
+          "loss": 0.46460944431704015,
+          "metrics": {
+            "auroc": 0.6040144066459856,
+            "auprc": 0.26509566452074484,
+            "spearman": 0.13806947381044343,
+            "ece": 0.011461179242387058,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 273,
+            "delta": 1e-05,
+            "epsilon": 87.352,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "509631692b770cd2f1a88da6ed81699e130fb7e08d52e5a844ae5765ee279b45",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 8,
+          "loss": 0.4636107893964396,
+          "metrics": {
+            "auroc": 0.6170671433829329,
+            "auprc": 0.26772662608005643,
+            "spearman": 0.15539502473884223,
+            "ece": 0.014180541272716127,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 312,
+            "delta": 1e-05,
+            "epsilon": 98.1861,
+            "optimal_rdp_order": 2.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "c8f31c051b5c151588c5be1a4cdc93230ddaad7940dc9c29d383b29cf629e701",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        }
+      ],
+      "full_config": {
+        "seed": 42,
+        "data": {
+          "dataset_name": "SAbDab_Chen",
+          "tap_label_name": "PSH",
+          "cache_dir": "data_cache",
+          "seq_identity_threshold": 0.75,
+          "test_fraction": 0.2,
+          "num_silos": 4,
+          "dirichlet_alpha": 0.5,
+          "max_length": 320,
+          "use_synthetic": false,
+          "synthetic_num_samples": 120
+        },
+        "model": {
+          "model_name": "facebook/esm2_t30_150M_UR50D",
+          "task_type": "classification",
+          "lora_r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.1,
+          "target_modules": [
+            "query",
+            "key",
+            "value"
+          ],
+          "head_dropout": 0.1,
+          "use_tiny_dummy_backbone": false
+        },
+        "training": {
+          "num_rounds": 8,
+          "local_epochs": 1,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "learning_rate": 0.0005,
+          "weight_decay": 0.01,
+          "grad_accum_steps": 1,
+          "use_amp_fp16": true,
+          "num_workers": 0
+        },
+        "federated": {
+          "fraction_fit": 1.0,
+          "min_fit_clients": 4,
+          "min_available_clients": 4,
+          "fedprox_mu": 0.05,
+          "dp_noise_multiplier": 0.5,
+          "dp_max_grad_norm": 1.0
+        },
+        "output": {
+          "results_dir": "/content/fed-ab-outputs/results",
+          "metrics_file": "/content/fed-ab-outputs/results/metrics.json",
+          "checkpoint_dir": "/content/fed-ab-outputs/checkpoints",
+          "save_every_round": true
+        }
+      }
+    },
+    "fedprox_dp_1p0": {
+      "experiment_name": "fedprox_dp_1p0",
+      "method": "fedprox",
+      "config": {
+        "model_name": "facebook/esm2_t30_150M_UR50D",
+        "task_type": "classification",
+        "lora_r": 16,
+        "num_rounds": 8,
+        "local_epochs": 1,
+        "batch_size": 16,
+        "learning_rate": 0.0005,
+        "fraction_fit": 1.0,
+        "fedprox_mu": 0.05,
+        "dp_noise_multiplier": 1.0,
+        "dp_max_grad_norm": 1.0,
+        "dirichlet_alpha": 0.5,
+        "seq_identity_threshold": 0.75
+      },
+      "parameter_stats": {
+        "total_params": 149573722,
+        "trainable_params": 1845121,
+        "trainable_fraction": 0.012335863381135893,
+        "trainable_percent": 1.2335863381135892
+      },
+      "split_metadata": {
+        "num_total": 2409,
+        "num_train": 1900,
+        "num_test": 509,
+        "num_clusters_total": 136,
+        "num_clusters_train": 6,
+        "num_clusters_test": 130,
+        "identity_threshold": 0.75,
+        "max_train_test_identity": 0.748031497001648,
+        "per_silo": {
+          "0": {
+            "num_samples": 616,
+            "num_clusters": 3,
+            "label_mean": 0.16883116883116883
+          },
+          "1": {
+            "num_samples": 455,
+            "num_clusters": 2,
+            "label_mean": 0.2989010989010989
+          },
+          "2": {
+            "num_samples": 622,
+            "num_clusters": 4,
+            "label_mean": 0.19614147909967847
+          },
+          "3": {
+            "num_samples": 207,
+            "num_clusters": 3,
+            "label_mean": 0.14009661835748793
+          }
+        },
+        "label_mean_std": 0.05990051286526758,
+        "label_mean_range": 0.15880448054361096
+      },
+      "governance": {
+        "passed": true,
+        "violations": [],
+        "warnings": [
+          "Silo 0 duplicate VH/VL fraction 0.287 exceeds policy threshold 0.050.",
+          "Silo 1 duplicate VH/VL fraction 0.305 exceeds policy threshold 0.050.",
+          "Silo 2 duplicate VH/VL fraction 0.450 exceeds policy threshold 0.050.",
+          "Silo 3 duplicate VH/VL fraction 0.353 exceeds policy threshold 0.050."
+        ],
+        "silo_summaries": {
+          "0": {
+            "num_samples": 616,
+            "duplicate_fraction": 0.2873,
+            "meets_min_cohort": true
+          },
+          "1": {
+            "num_samples": 455,
+            "duplicate_fraction": 0.3055,
+            "meets_min_cohort": true
+          },
+          "2": {
+            "num_samples": 622,
+            "duplicate_fraction": 0.4502,
+            "meets_min_cohort": true
+          },
+          "3": {
+            "num_samples": 207,
+            "duplicate_fraction": 0.3527,
+            "meets_min_cohort": true
+          }
+        },
+        "payload_bytes": 7380484,
+        "full_backbone_bytes": 598294888,
+        "bandwidth_reduction_pct": 98.766
+      },
+      "privacy": {
+        "dp_enabled": true,
+        "total_steps": 312,
+        "delta": 1e-05,
+        "epsilon": 11.4589,
+        "optimal_rdp_order": 3.0,
+        "max_epsilon": 10.0,
+        "budget_exceeded": true
+      },
+      "audit_ledger_path": "/content/fed-ab-outputs/results/audit_log.jsonl",
+      "best_round": 8,
+      "best_metrics": {
+        "auroc": 0.5758714969241285,
+        "auprc": 0.2752216017405332,
+        "spearman": 0.10071187976262348,
+        "ece": 0.029115568209724947,
+        "accuracy": 0.8212180746561886
+      },
+      "checkpoint_best_dir": "/content/fed-ab-outputs/checkpoints/fedprox_dp_1p0/best",
+      "rounds": [
+        {
+          "round": 0,
+          "loss": 0.8005480818992046,
+          "metrics": {
+            "auroc": 0.4534675850465324,
+            "auprc": 0.16107460389965358,
+            "spearman": -0.06177852891145226,
+            "ece": 0.39471063819990176,
+            "accuracy": 0.1787819253438114
+          },
+          "active_silos": [],
+          "privacy": {
+            "dp_enabled": false,
+            "total_steps": 0,
+            "delta": 1e-05,
+            "epsilon": null,
+            "optimal_rdp_order": null,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "a1636420796932111b965dcb298cd07985354047ac8bdaf1de22aceae26b7b26",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 1,
+          "loss": 0.4747625534918547,
+          "metrics": {
+            "auroc": 0.42963615332036387,
+            "auprc": 0.14787977106587036,
+            "spearman": -0.09340111010440937,
+            "ece": 0.0333841919664784,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 39,
+            "delta": 1e-05,
+            "epsilon": 5.0688,
+            "optimal_rdp_order": 4.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "2d19e9315d91fc686ed33fe9f167a29c7380a83e25849f727d5f1730e1cc0d16",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 2,
+          "loss": 0.4734034927631408,
+          "metrics": {
+            "auroc": 0.4508912140491088,
+            "auprc": 0.1550689076336016,
+            "spearman": -0.06518700824401,
+            "ece": 0.03967333121009334,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 78,
+            "delta": 1e-05,
+            "epsilon": 6.3,
+            "optimal_rdp_order": 4.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "b9db473df500b8fd83c8a0d55fa0b01803fbb68ee51a5ca36229ad44b1be5b6d",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 3,
+          "loss": 0.47186950996723065,
+          "metrics": {
+            "auroc": 0.47338188127661807,
+            "auprc": 0.16665337635169652,
+            "spearman": -0.035333068364151246,
+            "ece": 0.017874787036468564,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 117,
+            "delta": 1e-05,
+            "epsilon": 7.5311,
+            "optimal_rdp_order": 4.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "7f47022b07e53e7c23c966a01fa1cbb650de3fb3eafe36d3af3ff8b412bb8b30",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 4,
+          "loss": 0.4704460763978115,
+          "metrics": {
+            "auroc": 0.49340133550659865,
+            "auprc": 0.18632429351086688,
+            "spearman": -0.00875929501424067,
+            "ece": 0.012379944207391955,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 156,
+            "delta": 1e-05,
+            "epsilon": 8.6077,
+            "optimal_rdp_order": 3.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "2d75db9a45cefa1f07dfb9749be86f379035e831d9b7af7e0cd9ee123a7e07a3",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 5,
+          "loss": 0.4691468056854893,
+          "metrics": {
+            "auroc": 0.5217677059782323,
+            "auprc": 0.21604245498827013,
+            "spearman": 0.028894813100858875,
+            "ece": 0.012614012232932226,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 195,
+            "delta": 1e-05,
+            "epsilon": 9.3205,
+            "optimal_rdp_order": 3.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": false
+          },
+          "weights_sha256": "53901a22ce2e253125e68b19efbcd961458e7d4909d4010848cc1fac2af8e5cb",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 6,
+          "loss": 0.46795058865209926,
+          "metrics": {
+            "auroc": 0.5425364109574635,
+            "auprc": 0.23981414012445643,
+            "spearman": 0.05646365393418295,
+            "ece": 0.017325350718320243,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 234,
+            "delta": 1e-05,
+            "epsilon": 10.0333,
+            "optimal_rdp_order": 3.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "ceaf55bfd552f22ec899e4912cb191110f3d9c5e4ba0ccdb65f24448e151b06e",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 7,
+          "loss": 0.4668296482450601,
+          "metrics": {
+            "auroc": 0.5605184289394816,
+            "auprc": 0.26026792446114344,
+            "spearman": 0.08033283314066449,
+            "ece": 0.03271700216416993,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 273,
+            "delta": 1e-05,
+            "epsilon": 10.7461,
+            "optimal_rdp_order": 3.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "c1c25288374f261aeadc96ce1a185265d42547b91d1647ef053bf38671734b8f",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        },
+        {
+          "round": 8,
+          "loss": 0.46582926590222506,
+          "metrics": {
+            "auroc": 0.5758714969241285,
+            "auprc": 0.2752216017405332,
+            "spearman": 0.10071187976262348,
+            "ece": 0.029115568209724947,
+            "accuracy": 0.8212180746561886
+          },
+          "active_silos": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "privacy": {
+            "dp_enabled": true,
+            "total_steps": 312,
+            "delta": 1e-05,
+            "epsilon": 11.4589,
+            "optimal_rdp_order": 3.0,
+            "max_epsilon": 10.0,
+            "budget_exceeded": true
+          },
+          "weights_sha256": "02bceb1271564648cd296e76ef2bb390d0ce76c997da16feb3ca142834b557b1",
+          "lora_payload_bytes": 7380484,
+          "bandwidth_reduction_pct": 98.766
+        }
+      ],
+      "full_config": {
+        "seed": 42,
+        "data": {
+          "dataset_name": "SAbDab_Chen",
+          "tap_label_name": "PSH",
+          "cache_dir": "data_cache",
+          "seq_identity_threshold": 0.75,
+          "test_fraction": 0.2,
+          "num_silos": 4,
+          "dirichlet_alpha": 0.5,
+          "max_length": 320,
+          "use_synthetic": false,
+          "synthetic_num_samples": 120
+        },
+        "model": {
+          "model_name": "facebook/esm2_t30_150M_UR50D",
+          "task_type": "classification",
+          "lora_r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.1,
+          "target_modules": [
+            "query",
+            "key",
+            "value"
+          ],
+          "head_dropout": 0.1,
+          "use_tiny_dummy_backbone": false
+        },
+        "training": {
+          "num_rounds": 8,
+          "local_epochs": 1,
+          "batch_size": 16,
+          "eval_batch_size": 32,
+          "learning_rate": 0.0005,
+          "weight_decay": 0.01,
+          "grad_accum_steps": 1,
+          "use_amp_fp16": true,
+          "num_workers": 0
+        },
+        "federated": {
+          "fraction_fit": 1.0,
+          "min_fit_clients": 4,
+          "min_available_clients": 4,
+          "fedprox_mu": 0.05,
+          "dp_noise_multiplier": 1.0,
+          "dp_max_grad_norm": 1.0
+        },
+        "output": {
+          "results_dir": "/content/fed-ab-outputs/results",
+          "metrics_file": "/content/fed-ab-outputs/results/metrics.json",
+          "checkpoint_dir": "/content/fed-ab-outputs/checkpoints",
+          "save_every_round": true
+        }
+      }
+    },
+    "tap_centralized": {
+      "experiment_name": "tap_centralized",
+      "checkpoint_dir": "/content/fed-ab-outputs/checkpoints/centralized/best",
+      "tap_tasks": {
+        "CDR_Length": {
+          "spearman": -0.31783329141662453,
+          "abs_spearman": 0.31783329141662453,
+          "pearson": -0.3305993085367506,
+          "num_samples": 241.0
+        },
+        "PSH": {
+          "spearman": -0.32211104550458003,
+          "abs_spearman": 0.32211104550458003,
+          "pearson": -0.3447076140259645,
+          "num_samples": 241.0
+        },
+        "PPC": {
+          "spearman": 0.011338608749802411,
+          "abs_spearman": 0.011338608749802411,
+          "pearson": -0.061497558403547065,
+          "num_samples": 241.0
+        },
+        "PNC": {
+          "spearman": 0.014995985769118203,
+          "abs_spearman": 0.014995985769118203,
+          "pearson": 0.008576648321842718,
+          "num_samples": 241.0
+        },
+        "SFvCSP": {
+          "spearman": 0.1619089477141158,
+          "abs_spearman": 0.1619089477141158,
+          "pearson": 0.18496058394973858,
+          "num_samples": 241.0
+        }
+      }
+    },
+    "tap_fedavg_150m": {
+      "experiment_name": "tap_fedavg_150m",
+      "checkpoint_dir": "/content/fed-ab-outputs/checkpoints/fedavg_150m/best",
+      "tap_tasks": {
+        "CDR_Length": {
+          "spearman": -0.40915365367962775,
+          "abs_spearman": 0.40915365367962775,
+          "pearson": -0.42965126419897615,
+          "num_samples": 241.0
+        },
+        "PSH": {
+          "spearman": -0.33338755823588406,
+          "abs_spearman": 0.33338755823588406,
+          "pearson": -0.381391482682215,
+          "num_samples": 241.0
+        },
+        "PPC": {
+          "spearman": -0.13660337997731425,
+          "abs_spearman": 0.13660337997731425,
+          "pearson": -0.1337340895309388,
+          "num_samples": 241.0
+        },
+        "PNC": {
+          "spearman": 0.0464285918604604,
+          "abs_spearman": 0.0464285918604604,
+          "pearson": -0.002673203512054665,
+          "num_samples": 241.0
+        },
+        "SFvCSP": {
+          "spearman": 0.11143265052251825,
+          "abs_spearman": 0.11143265052251825,
+          "pearson": 0.1031824901365276,
+          "num_samples": 241.0
+        }
+      }
+    },
+    "tap_fedprox_150m": {
+      "experiment_name": "tap_fedprox_150m",
+      "checkpoint_dir": "/content/fed-ab-outputs/checkpoints/fedprox_150m/best",
+      "tap_tasks": {
+        "CDR_Length": {
+          "spearman": -0.508053437985633,
+          "abs_spearman": 0.508053437985633,
+          "pearson": -0.5202916745887511,
+          "num_samples": 241.0
+        },
+        "PSH": {
+          "spearman": -0.39886706438745045,
+          "abs_spearman": 0.39886706438745045,
+          "pearson": -0.4677199955315207,
+          "num_samples": 241.0
+        },
+        "PPC": {
+          "spearman": -0.0933028988514618,
+          "abs_spearman": 0.0933028988514618,
+          "pearson": -0.07269155627939951,
+          "num_samples": 241.0
+        },
+        "PNC": {
+          "spearman": -0.060871689488054534,
+          "abs_spearman": 0.060871689488054534,
+          "pearson": -0.07298290925925414,
+          "num_samples": 241.0
+        },
+        "SFvCSP": {
+          "spearman": 0.19540273763373064,
+          "abs_spearman": 0.19540273763373064,
+          "pearson": 0.17752400452194603,
+          "num_samples": 241.0
+        }
+      }
+    },
+    "mia_fedprox_sigma0": {
+      "adapter_dir": "/content/fed-ab-outputs/checkpoints/fedprox_150m/best",
+      "mia_auroc": 0.4575,
+      "member_mean_loss": 0.3776,
+      "non_member_mean_loss": 0.4409,
+      "loss_gap": 0.0633,
+      "num_members": 1900,
+      "num_non_members": 509
+    },
+    "mia_fedprox_dp0p5": {
+      "adapter_dir": "/content/fed-ab-outputs/checkpoints/fedprox_dp_0p5/best",
+      "mia_auroc": 0.4157,
+      "member_mean_loss": 0.4997,
+      "non_member_mean_loss": 0.4636,
+      "loss_gap": -0.0361,
+      "num_members": 1900,
+      "num_non_members": 509
+    }
+  }
+}
